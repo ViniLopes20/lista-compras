@@ -99,7 +99,8 @@ h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;letter-spaci
 .reset{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:4px}
 /* roteiro */
 .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
-@media (min-width:960px){.days{grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr}.day.big{grid-row:span 2}}
+.days .col{display:contents}
+@media (min-width:960px){.days{display:flex;gap:16px;align-items:flex-start}.days .col{display:flex;flex-direction:column;gap:16px;flex:1 1 0;min-width:0}}
 .day{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
 .day header{padding:14px 18px;background:var(--sea-soft);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .day.big header{background:var(--sun-soft)}
@@ -245,7 +246,10 @@ const el = (t,c,h)=>{const e=document.createElement(t); if(c)e.className=c; if(h
 
 function renderRoteiro(p){
   const grid = el("div","days");
-  DATA.roteiro.forEach(d=>{
+  const cols = [el("div","col"),el("div","col"),el("div","col")];
+  cols.forEach(c=>grid.append(c));
+  const colOf = [0,1,2,0,2];
+  DATA.roteiro.forEach((d,di)=>{
     const day = el("section","day"+(d.big?" big":""));
     const h = el("header"); h.append(el("h3","",d.dia), el("span","",d.tag)); day.append(h);
     d.meals.forEach(m=>{
@@ -255,7 +259,8 @@ function renderRoteiro(p){
       if(m.out) b.append(el("div","out",m.out));
       row.append(b); day.append(row);
     });
-    grid.append(day);
+    day.style.order = di;
+    cols[colOf[di]].append(day);
   });
   p.append(grid);
 }
