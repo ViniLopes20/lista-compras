@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ano novo em Tamandaré</title>
+<meta name="claude:search" content="Página de planejamento de uma virada de ano em casa de praia, de 30/12 a 03/01. Mostra o roteiro de refeições dia a dia e listas de compras marcáveis para casa e cozinha, churrasco e ceia, separadas por Recife e Tamandaré. Visual de praia em tons de mar e sol, com abas e barra de progresso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: faixa de capa com a contagem do ano, abas e cartões em grade. */
+:root{
+  --bg:#eef4f5; --card:#ffffff; --ink:#0d2f3a; --muted:#5b7681; --line:#d5e3e6;
+  --sea:#127a8a; --sea-soft:#d9eef1; --sun:#f0a22e; --sun-soft:#fdeccb; --coral:#e0583a; --coral-soft:#fbdcd4;
+  --cover-a:#0a3140; --cover-b:#127a8a;
+  --font-display:"Bricolage Grotesque","Trebuchet MS",sans-serif; --font-body:"DM Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1a20; --card:#10272f; --ink:#e6f2f4; --muted:#93b0b8; --line:#1f3d47;
+  --sea:#4fc0cf; --sea-soft:#133b44; --sun:#f5b650; --sun-soft:#3a2d12; --coral:#f27d62; --coral-soft:#3b1f19;
+  --cover-a:#06222d; --cover-b:#0f5b69; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0a1a20; --card:#10272f; --ink:#e6f2f4; --muted:#93b0b8; --line:#1f3d47;
+  --sea:#4fc0cf; --sea-soft:#133b44; --sun:#f5b650; --sun-soft:#3a2d12; --coral:#f27d62; --coral-soft:#3b1f19;
+  --cover-a:#06222d; --cover-b:#0f5b69; color-scheme:dark;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+</style>
+</head>
+<body>
+
+<header class="cover">
+<style>
+.cover{background:linear-gradient(160deg,var(--cover-a),var(--cover-b));color:#f2fbfc;padding:40px 0 40px;position:relative;overflow:hidden}
+.cover .sun{position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,var(--sun) 0 38%,#f0a22e55 39% 62%,#0000 63%)}
+.cover .wrap{position:relative}
+.kick{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bfe6ec;margin:0 0 10px}
+.cover h1{font-size:clamp(38px,8vw,72px);font-weight:800;line-height:1;max-width:11ch}
+.cover p.sub{margin:14px 0 0;max-width:46ch;color:#d4eef2;font-size:18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.facts li{background:#ffffff1f;border:1px solid #ffffff33;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500;backdrop-filter:blur(4px)}
+.facts b{font-weight:700}
+</style>
+<div class="sun" aria-hidden="true"></div>
+<div class="wrap">
+  <p class="kick">Virada 2026 para 2027</p>
+  <h1>Ano novo em Tamandaré</h1>
+  <p class="sub">Roteiro das refeições e listas de compras para a casa, o churrasco e a ceia.</p>
+  <ul class="facts">
+    <li><b>Chegada</b> qua 30/12, 15h</li>
+    <li><b>Saída</b> dom 03/01, até 12h</li>
+  </ul>
+</div>
+</header>
+
+<main class="wrap" id="app">
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin:20px 0 18px;position:relative;scrollbar-width:thin}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;cursor:pointer;display:flex;gap:8px;align-items:center;box-shadow:0 2px 8px #0a31401a}
+.tab small{font-weight:500;color:var(--muted);font-size:12px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-selected="true"] small{color:var(--bg);opacity:.75}
+.tab:focus-visible,.chip-btn:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.panel[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin:0 0 18px}
+.prog{flex:1 1 240px;min-width:200px}
+.prog .t{font-size:14px;color:var(--muted);margin:0 0 6px;font-variant-numeric:tabular-nums}
+.prog .t b{color:var(--ink)}
+.track{height:10px;background:var(--sea-soft);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--sea),var(--sun));border-radius:99px;transition:width .3s}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:500;padding:6px 14px;border-radius:999px;cursor:pointer}
+.chip-btn[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:#fff}
+.grid{column-width:310px;column-gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 8px;min-width:0;break-inside:avoid;margin:0 0 16px}
+.card h3{font-size:19px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.card h3 span{font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--muted)}
+.row{display:grid;grid-template-columns:22px 1fr auto;gap:2px 10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--sea);cursor:pointer}
+.row .nm{font-weight:500;overflow-wrap:break-word}
+.row .qt{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;text-align:right;color:var(--ink);max-width:11em}
+.row .meta{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.row.done .nm{text-decoration:line-through;color:var(--muted)}
+.row.done .qt{color:var(--muted)}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px}
+.pill.rec{background:var(--sea-soft);color:var(--sea)}
+.pill.tam{background:var(--sun-soft);color:#9a5d00}
+.pill.enc{background:var(--coral-soft);color:var(--coral)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill.tam{color:var(--sun)}}
+:root[data-theme="dark"] .pill.tam{color:var(--sun)}
+.note{background:var(--sun-soft);border-radius:12px;padding:12px 16px;margin:0 0 18px;font-size:15px}
+.reset{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:4px}
+/* roteiro */
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
+.days .col{display:contents}
+@media (min-width:960px){.days{display:flex;gap:16px;align-items:flex-start}.days .col{display:flex;flex-direction:column;gap:16px;flex:1 1 0;min-width:0}}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.day header{padding:14px 18px;background:var(--sea-soft);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.day.big header{background:var(--sun-soft)}
+.day header h3{font-size:22px}
+.day header span{font-size:13px;color:var(--muted);font-weight:500}
+.meal{padding:12px 18px;border-top:1px solid var(--line);display:grid;grid-template-columns:88px 1fr;gap:10px}
+.meal:first-of-type{border-top:0}
+.meal .w{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.meal .w.ceia{color:var(--coral)}
+.meal ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
+.meal .what{font-weight:500}
+.meal .out{font-size:13px;color:var(--muted);margin-top:2px}
+</style>
+<div class="tabs" role="tablist" aria-label="Seções" id="tabs"></div>
+<div id="panels"><p class="note" style="margin-top:20px">Versão só para leitura. Para marcar itens, abra no Safari.</p><p style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0"><a href="#s-roteiro" style="background:var(--sea-soft);color:var(--sea);font-weight:700;text-decoration:none;border-radius:99px;padding:8px 16px">Roteiro</a><a href="#s-compras" style="background:var(--sea-soft);color:var(--sea);font-weight:700;text-decoration:none;border-radius:99px;padding:8px 16px">Compras</a><a href="#s-churrasco" style="background:var(--sea-soft);color:var(--sea);font-weight:700;text-decoration:none;border-radius:99px;padding:8px 16px">Churrasco</a><a href="#s-ceia" style="background:var(--sea-soft);color:var(--sea);font-weight:700;text-decoration:none;border-radius:99px;padding:8px 16px">Ceia</a></p><h2 id="s-roteiro" style="margin:28px 0 14px;font-size:26px">Roteiro</h2><div class="days"><section class="day"><header><h3>Qua 30/12</h3><span>Chegada 15h</span></header><div class="meal"><div class="w">15h</div><div><div class="what">Chegada</div><div class="out">Arrumar a casa e guardar as compras</div></div></div><div class="meal"><div class="w">Jantar</div><div><div class="what">Comer fora</div></div></div></section><section class="day big"><header><h3>Qui 31/12</h3><span>Virada</span></header><div class="meal"><div class="w">Café</div><div><div class="what">Cuscuz, ovos e pão</div></div></div><div class="meal"><div class="w">Almoço</div><div><div class="what">Churrasco</div></div></div><div class="meal"><div class="w ceia">Ceia</div><div><div class="what">Ceia de ano novo</div><ul><li>Camarão internacional (feito em Recife)</li><li>Torta de limão (feita em Recife)</li><li>Sobremesa da Belle (feita em Recife)</li><li>Bacalhau (feito antes da viagem)</li><li>Torta de frango (comprada)</li><li>Carne ao molho madeira (comprada)</li><li>Bolo de leite Ninho (comprado)</li><li>Tábua de frios, carpaccio, patê e torrada</li></ul><div class="out">Cada pessoa compra e divide o custo dos pratos feitos em Recife</div></div></div></section><section class="day"><header><h3>Sex 01/01</h3><span>Ano novo</span></header><div class="meal"><div class="w">Café</div><div><div class="what">Pão, ovos, queijo e presunto</div></div></div><div class="meal"><div class="w">Almoço</div><div><div class="what">Churrasco</div></div></div><div class="meal"><div class="w">Jantar</div><div><div class="what">Sobras da ceia</div></div></div></section><section class="day"><header><h3>Sáb 02/01</h3><span></span></header><div class="meal"><div class="w">Café</div><div><div class="what">Cuscuz e ovos</div></div></div><div class="meal"><div class="w">Almoço</div><div><div class="what">Feijoada</div><div class="out">Dessalgar as carnes na noite de 01/01</div></div></div><div class="meal"><div class="w">Jantar</div><div><div class="what">Cachorro quente</div></div></div></section><section class="day"><header><h3>Dom 03/01</h3><span>Saída até 12h</span></header><div class="meal"><div class="w">Café</div><div><div class="what">O que sobrou</div></div></div><div class="meal"><div class="w">Almoço</div><div><div class="what">Comer fora</div></div></div></section></div><h2 id="s-compras" style="margin:28px 0 14px;font-size:26px">Compras</h2><div class="grid"><div class="card"><h3>Feijoada</h3><div class="row"><span>☐</span><span class="nm">Feijão preto</span><span class="qt">1 kg</span><div class="meta"><span class="pill rec">Recife</span><span>Feijoada do dia 02/01</span></div></div><div class="row"><span>☐</span><span class="nm">Charque</span><span class="qt">2 kg</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Calabresa</span><span class="qt">6 unidades</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Paio</span><span class="qt">6 unidades</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Bacon</span><span class="qt">1 kg</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Louro</span><span class="qt">1 pacote</span><div class="meta"><span class="pill rec">Recife</span></div></div></div><div class="card"><h3>Farofa</h3><div class="row"><span>☐</span><span class="nm">Farinha de mandioca</span><span class="qt">3 kg</span><div class="meta"><span class="pill rec">Recife</span><span>1 kg por vez: 2 churrascos e a feijoada</span></div></div><div class="row"><span>☐</span><span class="nm">Bacon ou calabresa</span><span class="qt">600 g</span><div class="meta"><span class="pill rec">Recife</span><span>200 g por farofa</span></div></div></div><div class="card"><h3>Cachorro quente</h3><div class="row"><span>✓</span><span class="nm">Salsicha</span><span class="qt">1,8 kg</span><div class="meta"><span class="pill rec">Recife</span><span>Uns 36</span></div></div><div class="row"><span>☐</span><span class="nm">Molho de tomate</span><span class="qt">6 sachês de 300 g</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Milho verde</span><span class="qt">2 latas</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Batata palha</span><span class="qt">1 kg</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Ketchup e mostarda</span><span class="qt">1 de cada</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Maionese</span><span class="qt">2 potes de 500 g</span><div class="meta"><span class="pill rec">Recife</span><span>Serve também no churrasco</span></div></div><div class="row"><span>☐</span><span class="nm">Pão de cachorro quente</span><span class="qt">5 pacotes de 8</span><div class="meta"><span class="pill rec">Recife</span><span>Se vier pacote de 6, levar 6 pacotes</span></div></div></div><div class="card"><h3>Tábua de frios</h3><div class="row"><span>☐</span><span class="nm">Queijos variados</span><span class="qt">1,5 kg</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Salame e peito de peru</span><span class="qt">1 kg</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Carpaccio fatiado</span><span class="qt">1 kg</span><div class="meta"><span class="pill rec">Recife</span><span>Cerca de 70 g por pessoa</span></div></div><div class="row"><span>☐</span><span class="nm">Patê</span><span class="qt">6 unidades</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Torrada</span><span class="qt">8 pacotes</span><div class="meta"><span class="pill rec">Recife</span></div></div></div><div class="card"><h3>Despensa</h3><div class="row"><span>☐</span><span class="nm">Arroz</span><span class="qt">4 kg</span><div class="meta"><span class="pill rec">Recife</span><span>Churrascos, feijoada e ceia</span></div></div><div class="row"><span>☐</span><span class="nm">Açúcar</span><span class="qt">2 kg</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Sal refinado</span><span class="qt">1 kg</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Óleo</span><span class="qt">2 garrafas</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Azeite</span><span class="qt">1 frasco</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Vinagre</span><span class="qt">1 frasco</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Alho</span><span class="qt">6 cabeças</span><div class="meta"><span class="pill tam">Tamandaré</span><span>Inclui a feijoada, comprar na feira</span></div></div><div class="row"><span>☐</span><span class="nm">Páprica defumada</span><span class="qt">1 pote de cerca de 70 g</span><div class="meta"><span class="pill rec">Recife</span><span>Feijoada e churrasco</span></div></div><div class="row"><span>☐</span><span class="nm">Chimichurri (tempero)</span><span class="qt">2 potes de cerca de 50 g</span><div class="meta"><span class="pill rec">Recife</span><span>Para os dois churrascos</span></div></div></div><div class="card"><h3>Café da manhã</h3><div class="row"><span>☐</span><span class="nm">Café</span><span class="qt">2 pacotes</span><div class="meta"><span class="pill rec">Recife</span><span>4 manhãs, pacotes de 250 g</span></div></div><div class="row"><span>☐</span><span class="nm">Filtro de café nº 104</span><span class="qt">1 pacote</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Cuscuz (flocão)</span><span class="qt">4 pacotes de 500 g</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Leite em pó</span><span class="qt">8 pacotes de 200 g</span><div class="meta"><span class="pill rec">Recife</span><span>Café e cuscuz</span></div></div><div class="row"><span>☐</span><span class="nm">Achocolatado</span><span class="qt">1 lata</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Manteiga</span><span class="qt">1,5 kg</span><div class="meta"><span class="pill rec">Recife</span><span>Inclui 500 g da farofa</span></div></div><div class="row"><span>☐</span><span class="nm">Queijo mussarela</span><span class="qt">1 kg</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Presunto</span><span class="qt">800 g</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Ovos</span><span class="qt">60</span><div class="meta"><span class="pill tam">Tamandaré</span></div></div></div><div class="card"><h3>Bebidas</h3><div class="row"><span>☐</span><span class="nm">Refrigerante</span><span class="qt">10 garrafas de 2 L</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Gelo</span><span class="qt">4 pacotes</span><div class="meta"><span class="pill tam">Tamandaré</span><span>Comprar lá</span></div></div></div><div class="card"><h3>Limpeza</h3><div class="row"><span>☐</span><span class="nm">Detergente de louça</span><span class="qt">3 frascos</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Esponja de louça</span><span class="qt">3</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Desinfetante</span><span class="qt">2 L</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Água sanitária</span><span class="qt">2 L</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Multiuso</span><span class="qt">2 L</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Saco de lixo 30 L</span><span class="qt">30 unidades</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Saco de lixo 15 L</span><span class="qt">20 unidades</span><div class="meta"><span class="pill rec">Recife</span><span>Banheiros e quartos</span></div></div><div class="row"><span>☐</span><span class="nm">Pano de chão</span><span class="qt">4</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Papel higiênico</span><span class="qt">36 rolos</span><div class="meta"><span class="pill rec">Recife</span><span>Conferir o que a casa já tem</span></div></div><div class="row"><span>☐</span><span class="nm">Papel-toalha</span><span class="qt">8 rolos</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Bom Ar para banheiro</span><span class="qt">2 unidades</span><div class="meta"><span class="pill rec">Recife</span></div></div></div><div class="card"><h3>Descartáveis</h3><div class="row"><span>☐</span><span class="nm">Copos descartáveis</span><span class="qt">200</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Pratos descartáveis</span><span class="qt">150</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Talheres descartáveis</span><span class="qt">150 (garfo e faca)</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Guardanapos</span><span class="qt">4 pacotes</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Papel-alumínio</span><span class="qt">2 rolos</span><div class="meta"><span class="pill rec">Recife</span><span>Guardar sobras</span></div></div><div class="row"><span>☐</span><span class="nm">Filme plástico</span><span class="qt">2 rolos</span><div class="meta"><span class="pill rec">Recife</span></div></div></div><div class="card"><h3>Verduras</h3><div class="row"><span>☐</span><span class="nm">Tomate</span><span class="qt">3 kg</span><div class="meta"><span class="pill tam">Tamandaré</span><span>Vinagrete e molho</span></div></div><div class="row"><span>☐</span><span class="nm">Cebola</span><span class="qt">6 kg</span><div class="meta"><span class="pill tam">Tamandaré</span><span>Inclui 1 kg da farofa e 1 kg da feijoada</span></div></div><div class="row"><span>☐</span><span class="nm">Pimentão</span><span class="qt">1 kg</span><div class="meta"><span class="pill tam">Tamandaré</span></div></div><div class="row"><span>☐</span><span class="nm">Coentro e cebolinha</span><span class="qt">6 maços</span><div class="meta"><span class="pill tam">Tamandaré</span></div></div><div class="row"><span>☐</span><span class="nm">Couve</span><span class="qt">5 maços</span><div class="meta"><span class="pill tam">Tamandaré</span><span>Comprar para 02/01</span></div></div><div class="row"><span>☐</span><span class="nm">Batata e cenoura</span><span class="qt">2 kg + 1 kg</span><div class="meta"><span class="pill tam">Tamandaré</span><span>Salada do churrasco</span></div></div></div></div><h2 id="s-churrasco" style="margin:28px 0 14px;font-size:26px">Churrasco</h2><div class="grid"><div class="card"><h3>Carnes</h3><div class="row"><span>✓</span><span class="nm">Picanha de bode</span><span class="qt">2 pacotes</span><div class="meta"><span class="pill rec">Recife</span><span>1 pacote por dia. Já comprado</span></div></div><div class="row"><span>✓</span><span class="nm">Linguiça de bode</span><span class="qt">2 pacotes</span><div class="meta"><span class="pill rec">Recife</span><span>1 pacote por dia. Já comprado</span></div></div><div class="row"><span>☐</span><span class="nm">Picanha de boi</span><span class="qt">4 unidades</span><div class="meta"><span class="pill rec">Recife</span><span>2 por dia</span></div></div><div class="row"><span>☐</span><span class="nm">Picanha de porco</span><span class="qt">2 kg</span><div class="meta"><span class="pill rec">Recife</span><span>1 kg por dia</span></div></div><div class="row"><span>☐</span><span class="nm">Coxinha da asa de frango</span><span class="qt">3 kg</span><div class="meta"><span class="pill rec">Recife</span><span>1,5 kg por dia</span></div></div><div class="row"><span>☐</span><span class="nm">Linguiça de frango</span><span class="qt">2 kg</span><div class="meta"><span class="pill rec">Recife</span><span>1 kg por dia</span></div></div><div class="row"><span>☐</span><span class="nm">Pão de alho</span><span class="qt">6 pacotes</span><div class="meta"><span class="pill rec">Recife</span><span>3 pacotes por dia</span></div></div><div class="row"><span>☐</span><span class="nm">Sal grosso</span><span class="qt">1 kg</span><div class="meta"><span class="pill rec">Recife</span></div></div></div><div class="card"><h3>Fogo</h3><div class="row"><span>☐</span><span class="nm">Carvão</span><span class="qt">4 sacos de 3 kg</span><div class="meta"><span class="pill tam">Tamandaré</span><span>Dois churrascos, comprar lá</span></div></div><div class="row"><span>☐</span><span class="nm">Fósforo</span><span class="qt">1 caixa</span><div class="meta"><span class="pill rec">Recife</span></div></div><div class="row"><span>☐</span><span class="nm">Álcool 70%</span><span class="qt">1 frasco</span><div class="meta"><span class="pill rec">Recife</span></div></div></div></div><h2 id="s-ceia" style="margin:28px 0 14px;font-size:26px">Ceia</h2><div class="grid"><div class="card"><h3>Feito em Recife</h3><div class="row"><span>☐</span><span class="nm">Camarão internacional</span><span class="qt">—</span><div class="meta"><span class="pill rec">Feito em Recife</span><span>Quem faz compra e divide o custo</span></div></div><div class="row"><span>☐</span><span class="nm">Torta de limão</span><span class="qt">—</span><div class="meta"><span class="pill rec">Feito em Recife</span><span>Quem faz compra e divide o custo</span></div></div><div class="row"><span>☐</span><span class="nm">Sobremesa da Belle</span><span class="qt">—</span><div class="meta"><span class="pill rec">Feito em Recife</span><span>Quem faz compra e divide o custo</span></div></div><div class="row"><span>☐</span><span class="nm">Bacalhau com molho branco</span><span class="qt">—</span><div class="meta"><span class="pill rec">Feito em Recife</span><span>Feito antes da viagem. Lista na página Bacalhau da ceia</span></div></div></div><div class="card"><h3>Comprado pronto</h3><div class="row"><span>☐</span><span class="nm">Torta de frango</span><span class="qt">1 torta grande</span><div class="meta"><span class="pill enc">Comprado pronto</span></div></div><div class="row"><span>☐</span><span class="nm">Carne ao molho madeira</span><span class="qt">3 kg</span><div class="meta"><span class="pill enc">Comprado pronto</span></div></div><div class="row"><span>☐</span><span class="nm">Bolo de leite Ninho</span><span class="qt">1 bolo grande</span><div class="meta"><span class="pill enc">Comprado pronto</span></div></div></div><div class="card"><h3>Tábua de frios</h3><div class="row"><span>☐</span><span class="nm">Tábua de frios, carpaccio, patê e torrada</span><span class="qt">—</span><div class="meta"><span class="pill enc">Comprado pronto</span><span>Itens na aba Compras, dividido igual</span></div></div></div></div></div>
+<p style="margin:34px 0 40px;color:var(--muted);font-size:13px">Quantidades estimadas. Confira antes o que a casa já tem (papel higiênico, panelas, caixa térmica, churrasqueira). Seus checks ficam salvos neste navegador.</p>
+</main>
+
+<script>
+const DATA = {
+  roteiro: [
+    {dia:"Qua 30/12", tag:"Chegada 15h", meals:[
+      {w:"15h", what:"Chegada", out:"Arrumar a casa e guardar as compras"},
+      {w:"Jantar", what:"Comer fora"}]},
+    {dia:"Qui 31/12", tag:"Virada", big:true, meals:[
+      {w:"Café", what:"Cuscuz, ovos e pão"},
+      {w:"Almoço", what:"Churrasco"},
+      {w:"Ceia", ceia:true, what:"Ceia de ano novo", list:["Camarão internacional (feito em Recife)","Torta de limão (feita em Recife)","Sobremesa da Belle (feita em Recife)","Bacalhau (feito antes da viagem)","Torta de frango (comprada)","Carne ao molho madeira (comprada)","Bolo de leite Ninho (comprado)","Tábua de frios, carpaccio, patê e torrada"], out:"Cada pessoa compra e divide o custo dos pratos feitos em Recife"}]},
+    {dia:"Sex 01/01", tag:"Ano novo", meals:[
+      {w:"Café", what:"Pão, ovos, queijo e presunto"},
+      {w:"Almoço", what:"Churrasco"},
+      {w:"Jantar", what:"Sobras da ceia"}]},
+    {dia:"Sáb 02/01", tag:"", meals:[
+      {w:"Café", what:"Cuscuz e ovos"},
+      {w:"Almoço", what:"Feijoada", out:"Dessalgar as carnes na noite de 01/01"},
+      {w:"Jantar", what:"Cachorro quente"}]},
+    {dia:"Dom 03/01", tag:"Saída até 12h", meals:[
+      {w:"Café", what:"O que sobrou"},
+      {w:"Almoço", what:"Comer fora"}]}
+  ],
+  compras: [
+    ["Feijoada","Feijão preto","1 kg","R","Feijoada do dia 02/01"],
+    ["Feijoada","Charque","2 kg","R",""],
+    ["Feijoada","Calabresa","6 unidades","R",""],
+    ["Feijoada","Paio","6 unidades","R",""],
+    ["Feijoada","Bacon","1 kg","R",""],
+    ["Feijoada","Louro","1 pacote","R",""],
+    ["Farofa","Farinha de mandioca","3 kg","R","1 kg por vez: 2 churrascos e a feijoada"],
+    ["Farofa","Bacon ou calabresa","600 g","R","200 g por farofa"],
+    ["Cachorro quente","Salsicha","1,8 kg","R","Uns 36",1],
+    ["Cachorro quente","Molho de tomate","6 sachês de 300 g","R",""],
+    ["Cachorro quente","Milho verde","2 latas","R",""],
+    ["Cachorro quente","Batata palha","1 kg","R",""],
+    ["Cachorro quente","Ketchup e mostarda","1 de cada","R",""],
+    ["Cachorro quente","Maionese","2 potes de 500 g","R","Serve também no churrasco"],
+    ["Cachorro quente","Pão de cachorro quente","5 pacotes de 8","R","Se vier pacote de 6, levar 6 pacotes"],
+    ["Tábua de frios","Queijos variados","1,5 kg","R",""],
+    ["Tábua de frios","Salame e peito de peru","1 kg","R",""],
+    ["Tábua de frios","Carpaccio fatiado","1 kg","R","Cerca de 70 g por pessoa"],
+    ["Tábua de frios","Patê","6 unidades","R",""],
+    ["Tábua de frios","Torrada","8 pacotes","R",""],
+    ["Despensa","Arroz","4 kg","R","Churrascos, feijoada e ceia"],
+    ["Despensa","Açúcar","2 kg","R",""],
+    ["Despensa","Sal refinado","1 kg","R",""],
+    ["Despensa","Óleo","2 garrafas","R",""],
+    ["Despensa","Azeite","1 frasco","R",""],
+    ["Despensa","Vinagre","1 frasco","R",""],
+    ["Despensa","Alho","6 cabeças","T","Inclui a feijoada, comprar na feira"],
+    ["Despensa","Páprica defumada","1 pote de cerca de 70 g","R","Feijoada e churrasco"],
+    ["Despensa","Chimichurri (tempero)","2 potes de cerca de 50 g","R","Para os dois churrascos"],
+    ["Café da manhã","Café","2 pacotes","R","4 manhãs, pacotes de 250 g"],
+    ["Café da manhã","Filtro de café nº 104","1 pacote","R",""],
+    ["Café da manhã","Cuscuz (flocão)","4 pacotes de 500 g","R",""],
+    ["Café da manhã","Leite em pó","8 pacotes de 200 g","R","Café e cuscuz"],
+    ["Café da manhã","Achocolatado","1 lata","R",""],
+    ["Café da manhã","Manteiga","1,5 kg","R","Inclui 500 g da farofa"],
+    ["Café da manhã","Queijo mussarela","1 kg","R",""],
+    ["Café da manhã","Presunto","800 g","R",""],
+    ["Café da manhã","Ovos","60","T",""],
+    ["Bebidas","Refrigerante","10 garrafas de 2 L","R",""],
+    ["Bebidas","Gelo","4 pacotes","T","Comprar lá"],
+    ["Limpeza","Detergente de louça","3 frascos","R",""],
+    ["Limpeza","Esponja de louça","3","R",""],
+    ["Limpeza","Desinfetante","2 L","R",""],
+    ["Limpeza","Água sanitária","2 L","R",""],
+    ["Limpeza","Multiuso","2 L","R",""],
+    ["Limpeza","Saco de lixo 30 L","30 unidades","R",""],
+    ["Limpeza","Saco de lixo 15 L","20 unidades","R","Banheiros e quartos"],
+    ["Limpeza","Pano de chão","4","R",""],
+    ["Limpeza","Papel higiênico","36 rolos","R","Conferir o que a casa já tem"],
+    ["Limpeza","Papel-toalha","8 rolos","R",""],
+    ["Limpeza","Bom Ar para banheiro","2 unidades","R",""],
+    ["Descartáveis","Copos descartáveis","200","R",""],
+    ["Descartáveis","Pratos descartáveis","150","R",""],
+    ["Descartáveis","Talheres descartáveis","150 (garfo e faca)","R",""],
+    ["Descartáveis","Guardanapos","4 pacotes","R",""],
+    ["Descartáveis","Papel-alumínio","2 rolos","R","Guardar sobras"],
+    ["Descartáveis","Filme plástico","2 rolos","R",""],
+    ["Verduras","Tomate","3 kg","T","Vinagrete e molho"],
+    ["Verduras","Cebola","6 kg","T","Inclui 1 kg da farofa e 1 kg da feijoada"],
+    ["Verduras","Pimentão","1 kg","T",""],
+    ["Verduras","Coentro e cebolinha","6 maços","T",""],
+    ["Verduras","Couve","5 maços","T","Comprar para 02/01"],
+    ["Verduras","Batata e cenoura","2 kg + 1 kg","T","Salada do churrasco"]
+  ],
+  churrasco: [
+    ["Carnes","Picanha de bode","2 pacotes","R","1 pacote por dia. Já comprado",1],
+    ["Carnes","Linguiça de bode","2 pacotes","R","1 pacote por dia. Já comprado",1],
+    ["Carnes","Picanha de boi","4 unidades","R","2 por dia"],
+    ["Carnes","Picanha de porco","2 kg","R","1 kg por dia"],
+    ["Carnes","Coxinha da asa de frango","3 kg","R","1,5 kg por dia"],
+    ["Carnes","Linguiça de frango","2 kg","R","1 kg por dia"],
+    ["Carnes","Pão de alho","6 pacotes","R","3 pacotes por dia"],
+    ["Carnes","Sal grosso","1 kg","R",""],
+    ["Fogo","Carvão","4 sacos de 3 kg","T","Dois churrascos, comprar lá"],
+    ["Fogo","Fósforo","1 caixa","R",""],
+    ["Fogo","Álcool 70%","1 frasco","R",""]
+  ],
+  ceia: [
+    ["Feito em Recife","Camarão internacional","—","F","Quem faz compra e divide o custo"],
+    ["Feito em Recife","Torta de limão","—","F","Quem faz compra e divide o custo"],
+    ["Feito em Recife","Sobremesa da Belle","—","F","Quem faz compra e divide o custo"],
+    ["Feito em Recife","Bacalhau com molho branco","—","F","Feito antes da viagem. Lista na página Bacalhau da ceia"],
+    ["Comprado pronto","Torta de frango","1 torta grande","E",""],
+    ["Comprado pronto","Carne ao molho madeira","3 kg","E",""],
+    ["Comprado pronto","Bolo de leite Ninho","1 bolo grande","E",""],
+    ["Tábua de frios","Tábua de frios, carpaccio, patê e torrada","—","E","Itens na aba Compras, dividido igual"]
+  ]
+};
+const TABS = [
+  {id:"roteiro", label:"Roteiro"},
+  {id:"compras", label:"Compras", note:true, filter:true},
+  {id:"churrasco", label:"Churrasco"},
+  {id:"ceia", label:"Ceia"}
+];
+const ONDE = {R:["Recife","rec"], T:["Tamandaré","tam"], E:["Comprado pronto","enc"], F:["Feito em Recife","rec"], "?":["A definir","enc"]};
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem("tamandare-checks")||"{}"); } catch(e){}
+function persist(){ try{ localStorage.setItem("tamandare-checks", JSON.stringify(saved)); }catch(e){} }
+const state = {tab:"roteiro", onde:"all"};
+const tabsEl = document.getElementById("tabs"), panelsEl = document.getElementById("panels");
+const el = (t,c,h)=>{const e=document.createElement(t); if(c)e.className=c; if(h!==undefined)e.textContent=h; return e;};
+
+function renderRoteiro(p){
+  const grid = el("div","days");
+  const cols = [el("div","col"),el("div","col"),el("div","col")];
+  cols.forEach(c=>grid.append(c));
+  const colOf = [0,1,2,0,2];
+  DATA.roteiro.forEach((d,di)=>{
+    const day = el("section","day"+(d.big?" big":""));
+    const h = el("header"); h.append(el("h3","",d.dia), el("span","",d.tag)); day.append(h);
+    d.meals.forEach(m=>{
+      const row = el("div","meal"); row.append(el("div","w"+(m.ceia?" ceia":""),m.w));
+      const b = el("div"); b.append(el("div","what",m.what));
+      if(m.list){ const ul=el("ul"); m.list.forEach(x=>ul.append(el("li","",x))); b.append(ul); }
+      if(m.out) b.append(el("div","out",m.out));
+      row.append(b); day.append(row);
+    });
+    day.style.order = di;
+    cols[colOf[di]].append(day);
+  });
+  p.append(grid);
+}
+
+function renderList(p, key, tab){
+  const isDone = i => (i.id in saved) ? !!saved[i.id] : !!i.pre;
+  const items = DATA[key].map((r,i)=>({sec:r[0],name:r[1],qty:r[2],w:r[3],obs:r[4],pre:r[5],id:key+((key==="churrasco"||key==="ceia")?"v2":"")+i}));
+  const bar = el("div","bar");
+  const prog = el("div","prog"); const t = el("p","t"); const track = el("div","track"); const fill = el("div","fill"); track.append(fill); prog.append(t,track); bar.append(prog);
+  if(tab.filter){
+    const f = el("div","filters"); f.setAttribute("role","group"); f.setAttribute("aria-label","Onde comprar");
+    [["all","Tudo"],["R","Recife"],["T","Tamandaré"]].forEach(([v,l])=>{
+      const b = el("button","chip-btn",l); b.type="button"; b.setAttribute("aria-pressed", String(state.onde===v));
+      b.onclick=()=>{state.onde=v; draw();}; f.append(b);
+    });
+    bar.append(f);
+  }
+  p.append(bar);
+  if(key==="compras"){ p.append(el("p","note","Compre em Recife o que está marcado como Recife. O que é fresco (pão, ovos, verduras e gelo) fica para Tamandaré, de preferência nos dias 30 e 31. Água mineral e carvão também se compram lá.")); }
+  if(key==="ceia"){ p.append(el("p","note","Camarão internacional, torta de limão e sobremesa da Belle são feitos em Recife: cada pessoa compra, faz e divide o custo. Torta de frango, carne ao molho madeira e bolo de Ninho serão comprados prontos. O bacalhau tem página própria.")); }
+  const grid = el("div","grid");
+  const secs = [...new Set(items.map(i=>i.sec))];
+  const visible = items.filter(i=> state.onde==="all" || tab.filter===undefined || i.w===state.onde);
+  secs.forEach(s=>{
+    const list = visible.filter(i=>i.sec===s); if(!list.length) return;
+    const card = el("div","card"); const h = el("h3","",s);
+    const done = list.filter(isDone).length; h.append(el("span","",done+"/"+list.length)); card.append(h);
+    list.forEach(i=>{
+      const row = el("label","row"+(isDone(i)?" done":""));
+      const cb = el("input"); cb.type="checkbox"; cb.checked=isDone(i);
+      cb.onchange=()=>{ saved[i.id]=cb.checked?1:0; persist(); draw(); };
+      row.append(cb, el("span","nm",i.name), el("span","qt",i.qty));
+      const meta = el("div","meta"); const o = ONDE[i.w]; meta.append(el("span","pill "+o[1],o[0]));
+      if(i.obs) meta.append(el("span","",i.obs));
+      row.append(meta); card.append(row);
+    });
+    grid.append(card);
+  });
+  p.append(grid);
+  const all = items.length, got = items.filter(isDone).length;
+  t.innerHTML = "<b>"+got+" de "+all+"</b> itens marcados";
+  fill.style.width = (all? got/all*100 : 0)+"%";
+  const r = el("button","reset","Limpar marcações desta aba"); r.type="button";
+  r.onclick=()=>{ items.forEach(i=>delete saved[i.id]); persist(); draw(); };
+  p.append(el("div","")); p.lastChild.style.margin="14px 0 0"; p.lastChild.append(r);
+}
+
+function count(key){ const n=DATA[key].length; let g=0; DATA[key].forEach((r,i)=>{ const id=key+((key==="churrasco"||key==="ceia")?"v2":"")+i; if((id in saved)? saved[id] : r[5]) g++; }); return g+"/"+n; }
+
+function draw(){
+  tabsEl.textContent = ""; panelsEl.textContent = "";
+  TABS.forEach(t=>{
+    const b = el("button","tab"); b.type="button"; b.setAttribute("role","tab"); b.setAttribute("aria-selected", String(state.tab===t.id));
+    b.append(document.createTextNode(t.label));
+    if(t.id!=="roteiro") b.append(el("small","",count(t.id)));
+    b.onclick=()=>{state.tab=t.id; draw();}; tabsEl.append(b);
+  });
+  const cur = TABS.find(t=>t.id===state.tab);
+  const p = el("section","panel"); p.setAttribute("role","tabpanel");
+  if(cur.id==="roteiro") renderRoteiro(p); else renderList(p, cur.id, cur);
+  panelsEl.append(p);
+}
+draw();
+</script>
+</body>
+</html>
