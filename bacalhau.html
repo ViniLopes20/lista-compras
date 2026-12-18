@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bacalhau da ceia</title>
+<meta name="claude:search" content="Lista de compras marcável para o bacalhau com molho branco gratinado das ceias de Natal e de ano novo, em duas abas. Mostra cada ingrediente com quantidade e onde comprar (Recife ou Tamandaré), barra de progresso e um lembrete para dessalgar o bacalhau com antecedência. Visual limpo em tons de mar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: capa curta, aviso de dessalgue, lista de ingredientes em uma coluna. */
+:root{
+  --bg:#eef4f5; --card:#ffffff; --ink:#0d2f3a; --muted:#5b7681; --line:#d5e3e6;
+  --sea:#127a8a; --sea-soft:#d9eef1; --sun:#f0a22e; --sun-soft:#fdeccb; --sun-ink:#8a5200;
+  --cover-a:#0a3140; --cover-b:#127a8a;
+  --font-display:"Bricolage Grotesque","Trebuchet MS",sans-serif; --font-body:"DM Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1a20; --card:#10272f; --ink:#e6f2f4; --muted:#93b0b8; --line:#1f3d47;
+  --sea:#4fc0cf; --sea-soft:#133b44; --sun:#f5b650; --sun-soft:#3a2d12; --sun-ink:#f5b650;
+  --cover-a:#06222d; --cover-b:#0f5b69; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0a1a20; --card:#10272f; --ink:#e6f2f4; --muted:#93b0b8; --line:#1f3d47;
+  --sea:#4fc0cf; --sea-soft:#133b44; --sun:#f5b650; --sun-soft:#3a2d12; --sun-ink:#f5b650;
+  --cover-a:#06222d; --cover-b:#0f5b69; color-scheme:dark;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5}
+h1,h2{font-family:var(--font-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+</style>
+</head>
+<body>
+<header>
+<style>
+.cover{background:linear-gradient(160deg,var(--cover-a),var(--cover-b));color:#f2fbfc;padding:34px 0 40px}
+.kick{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bfe6ec;margin:0 0 8px}
+.cover h1{font-size:clamp(34px,8vw,54px);font-weight:800;line-height:1.02}
+.cover p{margin:12px 0 0;color:#d4eef2;max-width:46ch}
+</style>
+<div class="cover"><div class="wrap">
+  <p class="kick">Natal e ano novo</p>
+  <h1>Bacalhau com molho branco</h1>
+  <p>Tudo que precisa comprar para o prato, separado da lista geral da viagem.</p>
+</div></div>
+</header>
+<main class="wrap">
+<style>
+.alert{background:var(--sun-soft);border-radius:14px;padding:14px 16px;margin:20px 0 0;font-size:15px}
+.alert b{color:var(--sun-ink)}
+.bar{margin:22px 0 14px}
+.bar .t{font-size:14px;color:var(--muted);margin:0 0 6px;font-variant-numeric:tabular-nums}
+.bar .t b{color:var(--ink)}
+.track{height:10px;background:var(--sea-soft);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--sea),var(--sun));border-radius:99px;transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+.row{display:grid;grid-template-columns:22px 1fr auto;gap:2px 12px;align-items:start;padding:13px 0;border-top:1px solid var(--line);cursor:pointer}
+.row:first-child{border-top:0}
+.row input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--sea);cursor:pointer}
+.row input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.nm{font-weight:500}
+.qt{font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+.meta{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.row.done .nm,.row.done .qt{text-decoration:line-through;color:var(--muted)}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px}
+.pill.rec{background:var(--sea-soft);color:var(--sea)}
+.pill.tam{background:var(--sun-soft);color:var(--sun-ink)}
+.tabs{display:flex;gap:8px;margin:22px 0 0}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:15px;padding:9px 20px;border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.tabnote{font-size:14px;color:var(--muted);margin:12px 0 0}
+h2{font-size:22px;margin:30px 0 10px}
+.steps{margin:0;padding-left:20px;color:var(--ink)}
+.steps li{margin:0 0 8px}
+.foot{margin:30px 0 40px;font-size:13px;color:var(--muted)}
+.reset{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:8px 0}
+</style>
+<div class="tabs" role="tablist" id="tabs" aria-label="Ceia"><button class="tab" role="tab" type="button" data-tab="natal">Natal</button><button class="tab" role="tab" type="button" data-tab="ano">Ano novo</button></div>
+<p class="tabnote" id="note"></p>
+<div class="alert"><b>Dessalgue com antecedência.</b> Se o bacalhau for salgado, deixe de molho na geladeira por 24 a 48 horas, trocando a água a cada 6 ou 8 horas. Como o prato será feito antes da viagem, conte esse prazo a partir do dia do preparo.</div>
+<div class="bar"><p class="t" id="t"></p><div class="track"><div class="fill" id="fill"></div></div></div>
+<div class="card" id="list"></div>
+<h2>Como montar</h2>
+<ol class="steps">
+  <li>Cozinhe o bacalhau dessalgado, tire a pele e as espinhas e desfie em lascas.</li>
+  <li>Cozinhe a batata em rodelas, sem deixar desmanchar.</li>
+  <li>Faça o molho branco com manteiga, maisena, leite, creme de leite e requeijão.</li>
+  <li>Monte em camadas de batata, bacalhau e molho, cubra com mussarela e leve ao forno até gratinar. Finalize com azeite.</li>
+</ol>
+<p class="foot">Quantidades estimadas. Estes itens não aparecem mais na página geral da viagem. Seus checks ficam salvos neste navegador.</p>
+<button class="reset" id="reset" type="button">Limpar marcações</button>
+</main>
+<script>
+const ANO = [
+  ["Bacalhau dessalgado","3 kg","R","Se comprar salgado, dessalgar antes"],
+  ["Batata","3 kg","R","Comprar em Recife"],
+  ["Azeite","1 garrafa","R","Para regar no final"],
+  ["Queijo mussarela","500 g","R","Para gratinar"],
+  ["Creme de leite","2 caixas de 200 g","R","Molho branco"],
+  ["Requeijão cremoso","2 copos","R","Molho branco. Marcas: Nestlé, Piracanjuba, Polenguinho ou Catupiry"],
+  ["Leite em pó","1 pacote de 200 g","R","Molho branco, dissolvido em cerca de 2 L de água"],
+  ["Maisena","1 caixa pequena","R","Molho branco"],
+  ["Manteiga","250 g","R","Molho branco"]
+];
+const EM_CASA = ["Azeite","Creme de leite","Leite em pó","Manteiga"];
+const NATAL = ANO.filter(r=>!EM_CASA.includes(r[0]));
+let tab = "natal";
+const items = ()=> tab==="natal" ? NATAL : ANO;
+const ONDE = {R:["Recife","rec"], T:["Tamandaré","tam"]};
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem("bacalhau-checks")||"{}"); } catch(e){}
+function persist(){ try{ localStorage.setItem("bacalhau-checks", JSON.stringify(saved)); }catch(e){} }
+const list = document.getElementById("list");
+function draw(){
+  list.textContent = "";
+  const ITEMS = items(), pre = tab==="natal" ? "n" : "";
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.tab===tab)));
+  document.getElementById("note").textContent = "";
+  ITEMS.forEach((r,i)=>{
+    const row = document.createElement("label"); row.className = "row"+(saved[pre+i]?" done":"");
+    const cb = document.createElement("input"); cb.type="checkbox"; cb.checked=!!saved[pre+i];
+    cb.onchange = ()=>{ if(cb.checked) saved[pre+i]=1; else delete saved[pre+i]; persist(); draw(); };
+    const nm = document.createElement("span"); nm.className="nm"; nm.textContent=r[0];
+    const qt = document.createElement("span"); qt.className="qt"; qt.textContent=r[1];
+    const meta = document.createElement("div"); meta.className="meta";
+    const p = document.createElement("span"); p.className="pill "+ONDE[r[2]][1]; p.textContent=ONDE[r[2]][0];
+    const o = document.createElement("span"); o.textContent=r[3];
+    meta.append(p,o); row.append(cb,nm,qt,meta); list.append(row);
+  });
+  const got = ITEMS.filter((_,i)=>saved[pre+i]).length;
+  document.getElementById("t").innerHTML = "<b>"+got+" de "+ITEMS.length+"</b> itens marcados";
+  document.getElementById("fill").style.width = (got/ITEMS.length*100)+"%";
+}
+document.getElementById("reset").onclick = ()=>{ const pre = tab==="natal" ? "n" : ""; items().forEach((_,i)=>delete saved[pre+i]); persist(); draw(); };
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; draw(); });
+draw();
+</script>
+</body>
+</html>
