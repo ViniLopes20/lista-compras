@@ -1,0 +1,13 @@
+{
+  "rules": {
+    "listas": {
+      "$lista": {
+        ".read": "$lista === 'ano-novo' || $lista === 'bacalhau'",
+        "$item": {
+          ".write": "($lista === 'ano-novo' || $lista === 'bacalhau') && newData.exists()",
+          ".validate": "newData.isBoolean() && $item.length <= 80"
+        }
+      }
+    }
+  }
+}
